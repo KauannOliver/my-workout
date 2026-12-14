@@ -17,7 +17,7 @@ Escolha um foco e toque em **Pedir dica à IA**. O servidor consulta o Groq usan
 Use Node.js 24 e npm. Rode `npm ci` e `npm run dev`. Abra http://localhost:3000. A aplicação usa Next.js, React, Dexie, Tailwind, Zustand e Serwist.
 
 - A configuração opcional está em [.env.example](.env.example). Use um arquivo local ignorado pelo Git.
-- A IA em produção requer `GROQ_API_KEY`, `AI_KV_REST_API_URL`, `AI_KV_REST_API_TOKEN` e `AI_COOKIE_SECRET` no servidor. O Redis limita pedidos a cinco por minuto por identificador de rede. Em desenvolvimento sem Redis, use apenas em ambiente local.
+- A IA em produção requer `GROQ_API_KEY`, `AI_KV_REST_API_URL`, `AI_KV_REST_API_TOKEN` e `AI_COOKIE_SECRET` no servidor. O Redis limita pedidos a cinco por minuto por identificador de rede. Se o Redis configurado estiver indisponível, a cota passa a três por rede e vinte no total por minuto em cada instância, sem coordenação entre instâncias. Em desenvolvimento sem Redis, use apenas em ambiente local.
 - Push é opcional e usa as variáveis VAPID e Upstash separadas. O app não requer registro de conta.
 - Verifique com `npm run typecheck`, `npm run lint`, `npm test` e `npm run build`. Instale o Chromium com `npx playwright install chromium`. Rode `npm run test:e2e` ou defina `PLAYWRIGHT_BASE_URL` para um servidor local com build de produção e service worker.
 - O deploy automático por Git está desativado em vercel.json. Para publicar, use a CLI da Vercel no projeto vinculado após verificar o código.

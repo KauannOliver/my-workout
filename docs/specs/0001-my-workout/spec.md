@@ -37,3 +37,4 @@ Cota externa e isolamento de armazenamento por origem. Oferecer modo local e mig
 ## 11. Histórico de decisões
 14/12/2026 — Manter projeto Vercel para reaproveitar segredo sensível sem cópia.
 14/12/2026 — R2 inclui corrigir a exibição em libras (valores armazenados em kg) e usar o dia local para iniciar o programa. Verificar por teste unitário e cadastro.
+14/12/2026 — Redis inacessível na verificação externa. Para R3 e AB-02, manter o limite distribuído quando disponível e restringir a três pedidos por rede e vinte no total por minuto por instância durante indisponibilidade.

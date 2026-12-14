@@ -6,3 +6,4 @@ Revisão sequencial pelo Codex, referência ASVS L2. Parecer aprovado para o esc
 - A03/A08. SEC-01, Alto, resolvido. Dependências de produção atualizadas e lockfile revisado. O navegador inspeciona formato, checksum e referências antes da confirmação de restauração (AB-04). O checksum não autentica a autoria. Usar somente backups próprios.
 - A09/A10. O app não registra corpo nem resposta do provedor. Erros genéricos e tempo de espera limitado (AB-03, v5.0.0-16.5.1).
 - Os testes negativos usam dados sintéticos e serviços simulados no ambiente local. Nenhum teste ofensivo em produção.
+Risco residual de cota em falha do Redis. O limite por instância se reinicia em partidas a frio. A mitigação restringe a três por rede e vinte por instância por minuto. Os avisos de diagnóstico não contêm chave ou dados do usuário.

@@ -5,6 +5,24 @@ import { coachSchema, focusOptions } from "@/services/coach";
 const reply = (body: { error: string } | { message: string }, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
+// Se o Redis ficar indisponível, cada instância mantém uma cota menor e memória limitada.
+const counters = new Map<string, number>();
+let windowId = -1;
+let total = 0;
+function limitedLocally(bucket: string) {
+  const minute = Math.floor(Date.now() / 60000);
+  if (minute !== windowId) {
+    counters.clear();
+    total = 0;
+    windowId = minute;
+  }
+  const count = counters.get(bucket) ?? 0;
+  if (count >= 3 || total >= 20) return false;
+  counters.set(bucket, count + 1);
+  total++;
+  return true;
+}
+
 async function withinLimit(request: Request) {
   const url = process.env.AI_KV_REST_API_URL;
   const token = process.env.AI_KV_REST_API_TOKEN;
@@ -13,12 +31,17 @@ async function withinLimit(request: Request) {
     if (process.env.NODE_ENV === "production") throw new Error("Configuração incompleta");
     return true;
   }
-  const redis = new Redis({ url, token, retry: false, signal: () => AbortSignal.timeout(2500) });
   const address = request.headers.get("x-vercel-forwarded-for") ?? "local";
   const bucket = createHmac("sha256", secret).update(address).digest("hex");
   const key = "my-workout:coach:" + bucket + ":" + Math.floor(Date.now() / 60000);
-  const [count] = await redis.multi().incr(key).expire(key, 120).exec<[number, number]>();
-  return count <= 5;
+  try {
+    const redis = new Redis({ url, token, retry: false, signal: () => AbortSignal.timeout(2000) });
+    const [count] = await redis.multi().incr(key).expire(key, 120).exec<[number, number]>();
+    return count <= 5;
+  } catch {
+    console.warn("coach: limite por instância");
+    return limitedLocally(bucket);
+  }
 }
 
 export async function POST(request: Request) {
@@ -60,11 +83,15 @@ export async function POST(request: Request) {
         ],
       }),
     });
-    if (!response.ok) return unavailable();
+    if (!response.ok) {
+      console.warn("coach: resposta do provedor", response.status);
+      return unavailable();
+    }
     const message = (await response.json()).choices?.[0]?.message?.content?.trim();
     if (!message || message.length > 900) return unavailable();
     return reply({ message });
   } catch {
+    console.warn("coach: falha de configuração ou conexão");
     return unavailable();
   }
 }

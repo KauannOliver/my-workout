@@ -67,3 +67,22 @@ it("R3 adapta a alternativa local à meta", () => {
   expect(localMessage(base)).toContain("Faltam 2");
   expect(localMessage({ ...base, completed: 3 })).toContain("Meta atingida");
 });
+
+it("AB-02 mantém cota reduzida quando o Redis está fora do ar", async () => {
+  vi.useFakeTimers();
+  const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    exec.mockRejectedValue(new Error("offline"));
+    vi.mocked(fetch).mockImplementation(async () =>
+      Response.json({ choices: [{ message: { content: "Planeje." } }] }),
+    );
+    for (let i = 0; i < 3; i++) expect((await send(base)).status).toBe(200);
+    expect((await send(base)).status).toBe(429);
+    expect(fetch).toHaveBeenCalledTimes(3);
+    vi.advanceTimersByTime(60_000);
+    expect((await send(base)).status).toBe(200);
+  } finally {
+    warning.mockRestore();
+    vi.useRealTimers();
+  }
+});
