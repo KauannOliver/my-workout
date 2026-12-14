@@ -5,7 +5,7 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "
 
 export function Button({ className, variant = "primary", size = "md", ...props }: Props) {
   return <button className={cn("inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl font-semibold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-200", {
-    "bg-green-600 text-white shadow-sm hover:bg-green-700": variant === "primary",
+    "primary-action shadow-sm": variant === "primary",
     "border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-white": variant === "secondary",
     "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800": variant === "ghost",
     "bg-red-600 text-white hover:bg-red-700": variant === "danger",

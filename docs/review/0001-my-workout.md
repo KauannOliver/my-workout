@@ -1,0 +1,2 @@
+# Revisão sequencial — 0001
+O próprio Codex revisou o cadastro, retomada, seleção de blocos, armazenamento e fluxo do assistente. Corrigidos erros de formulário, atributo repetido, unidade de peso, data local, contraste, rótulo do arquivo e semântica do indicador de rodadas. A seleção de blocos na prévia deve continuar alinhada com startWorkout. Há teste para a alternância entre as fichas completa e rápida.

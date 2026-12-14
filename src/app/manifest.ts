@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Meu Treino", short_name: "Meu Treino", description: "Programa local-first de musculação e cardio em 12 semanas.",
-    start_url: "/", scope: "/", display: "standalone", orientation: "portrait", background_color: "#F8FAFC", theme_color: "#16A34A", lang: "pt-BR", categories: ["health", "fitness", "lifestyle"],
+    name: "My Workout", short_name: "My Workout", description: "Programa local-first de musculação e cardio em 12 semanas.",
+    start_url: "/", scope: "/", display: "standalone", orientation: "portrait", background_color: "#101113", theme_color: "#101113", lang: "pt-BR", categories: ["health", "fitness", "lifestyle"],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

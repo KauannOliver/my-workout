@@ -10,3 +10,7 @@ test-results
 compose*.yaml
 Dockerfile
 tests
+
+docs/painel
+public/sw.js*
+public/swe-worker-*.js

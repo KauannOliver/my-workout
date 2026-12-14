@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Meu Treino">
-  <rect width="512" height="512" fill="#16A34A"/>
-  <circle cx="256" cy="256" r="154" fill="#22C55E" opacity=".42"/>
-  <path d="M138 220v72m40-104v136m156-136v136m40-104v72M178 256h156" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/>
-  <path d="M204 256h31l17-31 27 62 17-31h20" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#101113" rx="0"/><path fill="#c0fa45" transform="translate(100 154) scale(6)" d="M0 32 12 2h10l2 15L36 2h10L34 32H24l5-12-10 12-2-14-6 14zM39 32l9-22h4l-9 22z"/></svg>

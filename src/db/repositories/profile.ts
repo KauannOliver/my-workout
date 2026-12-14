@@ -1,3 +1,4 @@
+import {format} from "date-fns";
 import { getDb } from "@/db/database";
 import type { OnboardingData } from "@/db/schema";
 import { createBase, nowIso, uuid } from "@/lib/records";
@@ -19,7 +20,7 @@ export async function completeOnboarding(data: OnboardingData) {
       trainingLocation: data.trainingLocation, primaryGoal: data.primaryGoal,
       hasBackDiscomfort: data.hasBackDiscomfort, initialBackPain: data.initialBackPain,
     });
-    await db.programs.add({ ...createBase(programId), name: "Meu Treino — 12 semanas", kind: "standard-12-week", durationWeeks: 12, weeklyGoal: 4, startDate: nowIso().slice(0, 10), currentRotation: "A", currentTemplateId: templates[0]?.id, status: "active" });
+    await db.programs.add({ ...createBase(programId), name: "Meu Treino — 12 semanas", kind: "standard-12-week", durationWeeks: 12, weeklyGoal: 4, startDate: format(new Date(),"yyyy-MM-dd"), currentRotation: "A", currentTemplateId: templates[0]?.id, status: "active" });
     for (const template of templates) await db.workoutTemplates.update(template.id, { programId, active: true, updatedAt: nowIso(), recordVersion: template.recordVersion + 1 });
     await db.bodyMeasurements.add({ ...createBase(), profileId, measuredAt: nowIso(), weight: data.currentWeight, bodyFat: data.bodyFat === "" ? undefined : data.bodyFat });
     await db.notificationPreferences.add({ ...createBase(), profileId, type: "motivation", enabled: data.notificationsEnabled, time: data.notificationTime, days: data.preferredWorkoutDays, quietStart: "22:00", quietEnd: "07:00" });

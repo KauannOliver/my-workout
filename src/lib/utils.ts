@@ -11,4 +11,6 @@ export function formatDuration(seconds: number) {
   return hours ? `${hours}:${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}` : `${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
-export const formatWeight = (weight: number, unit = "kg") => `${new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 }).format(weight)} ${unit}`;
+export const displayWeight = (kg: number, unit = "kg") => unit === "lb" ? kg / 0.45359237 : kg;
+
+export const formatWeight = (weight: number, unit = "kg") => `${new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 }).format(displayWeight(weight,unit))} ${unit}`;

@@ -176,7 +176,7 @@ export async function initializeDatabase() {
     if ((await db.achievementDefinitions.count()) === 0) await db.achievementDefinitions.bulkPut(SEED_ACHIEVEMENTS);
     if ((await db.appSettings.count()) === 0) {
       await db.appSettings.add({
-        ...createBase("50000000-0000-4000-8000-000000000001"), theme: "light", weightUnit: "kg",
+        ...createBase("50000000-0000-4000-8000-000000000001"), theme: "dark", weightUnit: "kg",
         soundEnabled: true, vibrationEnabled: true, reducedMotion: false, onboardingCompleted: false,
         demoMode: false, loadSteps: [-10, -5, -2.5, 2.5, 5, 10], databaseVersion: 2,
       });

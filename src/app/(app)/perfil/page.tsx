@@ -275,7 +275,7 @@ export default function ProfilePage() {
             onChange={(reducedMotion) => updateSettings({ reducedMotion })}
           />
           <div>
-            <Label htmlFor="unit">Unidade de peso</Label>
+            <Label htmlFor="unit">Exibição do peso corporal</Label>
             <Select
               id="unit"
               value={data.settings.weightUnit}
@@ -436,7 +436,7 @@ export default function ProfilePage() {
           </Button>
           <input
             ref={fileRef}
-            type="file"
+            type="file" aria-label="Selecionar backup JSON"
             accept="application/json,.json"
             className="sr-only"
             onChange={(e) => restore(e.target.files?.[0])}
@@ -719,7 +719,7 @@ export default function ProfilePage() {
         </div>
       </Card>
       <Card className="border-red-200">
-        <h2 className="text-lg font-black text-red-700">
+        <h2 className="text-lg font-black text-red-700 dark:text-red-300">
           Apagar todos os dados
         </h2>
         <p className="mt-1 text-sm text-slate-500">
@@ -736,7 +736,7 @@ export default function ProfilePage() {
               )
             ) {
               await deleteAllLocalData();
-              location.assign("/onboarding");
+              window.location.replace("/onboarding");
             }
           }}
         >

@@ -41,3 +41,6 @@ pages.local.json
 transpofrete_settings.json
 outputs/
 reports/
+
+# Painel local do EN SDD
+docs/painel/
