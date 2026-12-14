@@ -15,7 +15,7 @@ ASVS L2 como referência. Fronteiras entre navegador, servidor, Redis e Groq, e 
 - [x] **P3 — Integrar painel, assistente e ficha** · cobre R2, R3 · tamanho: médio
   - Agente: frontend-dev
   - Pronto quando a interface compilar com dados reais e alternativa offline.
-- [ ] **P4 — Verificar e publicar** · cobre R1, R2, R3, R4 · tamanho: médio
+- [x] **P4 — Verificar e publicar** · cobre R1, R2, R3, R4 · tamanho: médio
   - Agente: release-manager
   - Pronto quando testes, revisão, GitHub e domínio estiverem verificados.
 ## Ordem e dependências

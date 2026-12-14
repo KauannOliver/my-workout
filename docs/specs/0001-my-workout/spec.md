@@ -1,5 +1,5 @@
 # Spec 0001 — My Workout
-Status inicial aprovado pelo escopo do pedido de modernização com autonomia criativa, Groq, Vercel e main. Detalhes de produto definidos na implementação pelo Codex.
+Status implementada. Escopo autorizado pelo pedido de modernização com autonomia criativa, Groq, Vercel e main. Detalhes de produto definidos na implementação pelo Codex.
 ## 1. Problema
 A primeira visita exige cadastro longo. O painel dispersa o próximo treino e não há integração com Groq no repositório.
 ## 2. Objetivo

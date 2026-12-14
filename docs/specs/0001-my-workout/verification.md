@@ -18,4 +18,12 @@ Revisão sequencial de [código](../../review/0001-my-workout.md) e [segurança]
 Nenhuma no ambiente testado. Testes de navegador em Chromium com emulação móvel e desktop. Sem verificação em aparelho físico.
 
 ## Fechamento
-P1–P3 concluídos. npm run typecheck, npm run lint e npm run build passaram. 46 testes Vitest e 24 testes Playwright aprovados no servidor local de produção. npm audit --omit=dev retornou zero alertas.
+P1–P4 concluídos. npm run typecheck, npm run lint e npm run build passaram. 47 testes Vitest e 24 testes Playwright aprovados no servidor local de produção. npm audit --omit=dev retornou zero alertas.
+P4 — Publicação verificada. Aplicação a9f642b na main e nos dois domínios.
+
+### Produção — R3, R4, CA3, CA4
+- Aplicação a9f642b5992c848ce1074323e90cc5fb7ad0bbbd, deploy dpl_APMEbrAAhPwfMBoLW3VM3QtvgExD em READY com os dois domínios. A publicação anterior retornou 503 no assistente. A correção manteve cota em memória por instância na indisponibilidade do Redis. Regressão AB-02 aprovada.
+- Em https://k1-my-workout.vercel.app, saúde e POST /api/coach retornaram HTTP 200. Em navegador isolado com largura de 390 px, cadastro sintético, sugestão visível e prévia de seis exercícios. Corpo enviado limitado a goal, completed, daysLeft e focus.
+- Limitação operacional. Enquanto indisponível o Redis, a cota não é global. Reavaliar a conectividade antes de aumentar o tráfego.
+
+Veredito FECHA.
