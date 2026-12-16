@@ -19,7 +19,7 @@ async function addOnce(kind: string, title: string, body: string) {
   await db.notificationInbox.add(item);
   if (typeof Notification !== "undefined" && typeof navigator !== "undefined" && Notification.permission === "granted" && navigator.serviceWorker?.controller) {
     const registration = await navigator.serviceWorker.ready;
-    await registration.showNotification(item.title, { body: item.body, icon: "/icons/icon-192.png", tag: `local-${kind}-${today}` });
+    await registration.showNotification(item.title, { body: item.body, icon: "/icons/k1-192.png", tag: `local-${kind}-${today}` });
   }
 }
 

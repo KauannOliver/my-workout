@@ -20,7 +20,7 @@ serwist.addEventListeners();
 self.addEventListener("push", (event: PushEvent) => {
   const payload = event.data?.json() as { title?: string; body?: string; url?: string } | undefined;
   event.waitUntil(self.registration.showNotification(payload?.title ?? "Meu Treino", {
-    body: payload?.body ?? "Seu próximo passo pode ser simples: começar.", icon: "/icons/icon-192.png", badge: "/icons/icon-192.png", data: { url: payload?.url ?? "/inicio" }, tag: "meu-treino-reminder",
+    body: payload?.body ?? "Seu próximo passo pode ser simples: começar.", icon: "/icons/k1-192.png", badge: "/icons/k1-192.png", data: { url: payload?.url ?? "/inicio" }, tag: "meu-treino-reminder",
   }));
 });
 

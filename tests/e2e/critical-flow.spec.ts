@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-async function onboarding(page: Page) {
+async function onboarding(page: Page, cardioPreference?: string) {
   await page.goto("/");
   await expect(page).toHaveURL(/onboarding/);
   if (process.env.PLAYWRIGHT_BASE_URL) {
@@ -20,6 +20,7 @@ async function onboarding(page: Page) {
     .getByRole("button", { name: /Continuar/ })
     .evaluate((button) => (button as HTMLButtonElement).click());
   await expect(page.getByText("Sua rotina")).toBeVisible();
+  if (cardioPreference) await page.getByLabel("Cardio preferido").selectOption(cardioPreference);
   await page
     .getByRole("button", { name: /Continuar/ })
     .evaluate((button) => (button as HTMLButtonElement).click());
@@ -206,4 +207,34 @@ test("R4/AB-04 restaura backup em um navegador novo e rejeita arquivo inválido"
   } finally {
     await fresh.close();
   }
+});
+
+test("R2 registra Elíptico nas preferências e no histórico", async ({ page }) => {
+  await onboarding(page, "Elíptico");
+  const preference = await page.evaluate(() => new Promise<string>((resolve, reject) => {
+    const open = indexedDB.open("MeuTreinoDB");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const read = db.transaction("profiles").objectStore("profiles").getAll();
+      read.onerror = () => { db.close(); reject(read.error); };
+      read.onsuccess = () => { db.close(); resolve(read.result[0].preferredCardio); };
+    };
+  }));
+  expect(preference).toBe("Elíptico");
+  await page.getByRole("link", { name: "Preparar treino" }).click();
+  await page.getByRole("button", { name: "Iniciar treino A" }).click();
+  await page.getByLabel(/Carga/).fill("20");
+  await page.getByLabel(/Reps/).fill("8");
+  await page.getByRole("button", { name: /Concluir e salvar/ }).click();
+  await page.getByRole("button", { name: "Finalizar", exact: true }).click();
+  await page.getByLabel("Modalidade").selectOption("Elíptico");
+  await page.clock.install();
+  await page.getByRole("button", { name: "Iniciar cardio" }).click();
+  await page.clock.fastForward(5_000);
+  await page.getByRole("button", { name: "Encerrar", exact: true }).click();
+  await page.getByRole("button", { name: "Salvar sessão parcial" }).click();
+  await expect(page.getByText(/Cardio: Elíptico · 00:0[5-9]/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/Cardio: Elíptico · 00:0[5-9]/)).toBeVisible();
 });

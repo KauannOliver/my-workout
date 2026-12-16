@@ -1,5 +1,10 @@
 # Mudanças
 
+## 16/12/2026 — Spec 0002
+
+- Marca K1 no site e nos ícones do app.
+- Elíptico nas preferências do cadastro e no registro de cardio.
+
 ## 14/12/2026 — Spec 0001
 
 - Identidade My Workout, instalação atualizada, cadastro com restauração de backup, painel semanal e retomada.

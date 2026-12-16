@@ -154,11 +154,14 @@ h3 {
     sans-serif;
   text-transform: uppercase;
   color: white;
-  transform: skew(-7deg);
   white-space: nowrap;
 }
-.brand svg {
-  color: var(--lime);
+.brand > span {
+  transform: skew(-7deg);
+}
+.brand-mark {
+  object-fit: contain;
+  flex-shrink: 0;
 }
 .entry {
   display: grid;
@@ -481,7 +484,7 @@ h3 {
     font-size: 19px;
     gap: 6px;
   }
-  .brand svg {
+  .brand-mark {
     width: 34px;
     height: 24px;
   }

@@ -300,6 +300,7 @@ export default function OnboardingPage() {
                     <Select id="preferredCardio" {...register("preferredCardio")}>
                       <option>Esteira contínua</option>
                       <option>Bicicleta contínua</option>
+                      <option>Elíptico</option>
                       <option>Caminhada leve</option>
                       <option>Esteira intervalada</option>
                       <option>Bicicleta intervalada</option>
