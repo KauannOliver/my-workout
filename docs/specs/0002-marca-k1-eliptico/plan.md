@@ -5,7 +5,7 @@
 - [x] **P2 — Integrar Elíptico** · cobre R2 · tamanho: pequeno
   - Agente: frontend-dev
   - Pronto quando o teste comprovar preferência e histórico.
-- [ ] **P3 — Validar e publicar** · cobre R1, R2, R3 · tamanho: médio
+- [x] **P3 — Validar e publicar** · cobre R1, R2, R3 · tamanho: médio
   - Agente: release-manager
   - Pronto quando testes, main e domínio estiverem verificados.
 ## Verificação final

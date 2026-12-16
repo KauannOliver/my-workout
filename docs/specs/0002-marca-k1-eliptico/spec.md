@@ -1,5 +1,5 @@
 # Spec 0002 — Marca K1 e Elíptico
-Status aprovada. O usuário confirmou a renovação da marca em todo o site com os layouts atuais.
+Status implementada. O usuário confirmou a renovação da marca em todo o site com os layouts atuais.
 ## Objetivo
 - R1 Aplicar o K1 do ZIP à marca do My Workout. Manter geometria, dobras, nome e layout. Adaptar a cor ao verde-lima da interface.
 - R2 Incluir Elíptico no cadastro e no cardio da sessão. Persistir a modalidade pelo fluxo atual, com histórico e cronômetro.

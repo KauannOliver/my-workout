@@ -9,3 +9,8 @@ Build, lint e tipos aprovados. 47 testes Vitest e 26 Playwright passaram. Os arq
 
 ## Reprodução da marca
 A partir do PNG K1-Marinho-Light fornecido no ZIP, execute `node scripts/generate-k1-icons.mjs caminho-do-png` na raiz. O script usa Sharp para remover o fundo, adaptar o gradiente e gerar os derivados.
+
+## Produção
+R3 e CA3 concluídos. O commit 66e2c03 da main foi publicado no deploy 41pkxhTEQ7Gpm9Y1QKbnik5K44u9 da Vercel. Em k1-my-workout.vercel.app, o símbolo carregou a 320, 390 e 1280 px. Os cinco ícones novos retornaram HTTP 200. Elíptico foi salvo e reapareceu no histórico em testes de produção com Chromium móvel e desktop. A primeira tentativa móvel expirou na abertura do cadastro. Repetição isolada e nova execução com os dois navegadores passaram.
+
+Veredito FECHA.
